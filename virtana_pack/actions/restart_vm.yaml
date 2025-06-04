@@ -1,0 +1,18 @@
+name: "restart_vm"
+runner_type: "python-script"
+description: "Restart a VM in vSphere based on vcenter_hostname and vm_name inputs"
+enabled: true
+entry_point: "restart_vm.py"
+
+parameters:
+  vcenter_hostname:
+    type: "string"
+    required: true
+    description: "vCenter hostname (e.g., vcenter.example.com)"
+
+  vm_name:
+    type: "string"
+    required: true
+    description: "Name of the VM to restart"
+tags:
+  - name: "dev"

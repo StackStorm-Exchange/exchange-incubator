@@ -1,0 +1,4 @@
+requests
+ansible
+ansible-runner
+pyvmomi

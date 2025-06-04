@@ -1,0 +1,5 @@
+class_name: "ActionStatusPolling"
+entry_point: "action_status_polling.py"
+description: "A sensor that polls actions status submitted for executions from VP platform at defined intervals."
+poll_interval: 20
+enabled: true

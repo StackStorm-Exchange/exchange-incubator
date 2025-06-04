@@ -1,0 +1,12 @@
+name: "echo_alert"
+description: "Echoes the input text"
+runner_type: "python-script"
+entry_point: "echo_alert.py"
+enabled: true
+parameters:
+  text:
+    type: "string"
+    required: true
+    description: "Text message to echo"
+tags:
+  - name: "dev"

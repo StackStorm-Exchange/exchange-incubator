@@ -1,0 +1,5 @@
+class_name: "ActionExecutionPolling"
+entry_point: "action_execution_polling.py"
+description: "A sensor that polls queued actions for executions from VP platform at defined intervals."
+poll_interval: 20
+enabled: true

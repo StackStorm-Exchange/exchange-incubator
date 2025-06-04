@@ -1,0 +1,97 @@
+- name: Restart VM
+  hosts: localhost
+  gather_facts: no
+  collections:
+    - community.vmware
+
+  tasks:
+
+    # Authenticate with vCenter using REST API
+    - name: Authenticate with vCenter
+      uri:
+        url: "https://{{ vcenter_hostname }}/rest/com/vmware/cis/session"
+        method: POST
+        user: "{{ vcenter_username }}"
+        password: "{{ vcenter_password }}"
+        force_basic_auth: yes
+        validate_certs: "{{ validate_certs }}"
+        status_code: 200
+        return_content: yes
+      register: login_response
+      no_log: true
+
+    # Save the session token returned from authentication
+    - name: Save session token
+      set_fact:
+        session_token: "{{ login_response.json.value }}"
+
+    # Fetch list of all VMs from vCenter
+    - name: Get list of VMs
+      uri:
+        url: "https://{{ vcenter_hostname }}/rest/vcenter/vm"
+        method: GET
+        headers:
+          vmware-api-session-id: "{{ session_token }}"
+        validate_certs: "{{ validate_certs }}"
+        status_code: 200
+      register: vm_list
+      no_log: true
+
+    # Identify VM ID by matching VM name
+    - name: Find VM ID by name
+      set_fact:
+        vm_id: "{{ item.vm }}"
+      loop: "{{ vm_list.json.value }}"
+      when: item.name == vm_name
+
+    # Fail the play if VM not found
+    - name: Fail if VM not found
+      fail:
+        msg: "VM not found."
+      when: vm_id is not defined
+
+    # Power off the VM
+    - name: Stop VM
+      uri:
+        url: "https://{{ vcenter_hostname }}/rest/vcenter/vm/{{ vm_id }}/power/stop"
+        method: POST
+        headers:
+          vmware-api-session-id: "{{ session_token }}"
+        validate_certs: "{{ validate_certs }}"
+        status_code: 200
+        timeout: 60
+      register: stop_result
+
+    # Wait until the VM is fully powered off
+    - name: Wait for power off
+      uri:
+        url: "https://{{ vcenter_hostname }}/rest/vcenter/vm/{{ vm_id }}/power"
+        method: GET
+        headers:
+          vmware-api-session-id: "{{ session_token }}"
+        validate_certs: "{{ validate_certs }}"
+      register: power_status
+      until: power_status.json.value.state == "POWERED_OFF"
+      retries: 10
+      delay: 10
+      no_log: true
+
+    # Power on the VM again
+    - name: Start VM
+      uri:
+        url: "https://{{ vcenter_hostname }}/rest/vcenter/vm/{{ vm_id }}/power/start"
+        method: POST
+        headers:
+          vmware-api-session-id: "{{ session_token }}"
+        validate_certs: "{{ validate_certs }}"
+        status_code: 200
+        timeout: 60
+      register: start_result
+      retries: 5
+      delay: 10
+      until: start_result.status == 200
+
+    # Output final message on success
+    - name: Print result
+      debug:
+        msg: "VM restarted successfully."

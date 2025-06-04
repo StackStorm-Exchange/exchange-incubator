@@ -1,0 +1,13 @@
+---
+ref: virtana_pack
+name: "Virtana Platform Pack"
+description: "Register Remote Stackstorm to Virtana Platform"
+keywords:
+  - StackStorm
+  - Global View
+  - Actions
+version: "1.0.1"
+author: "Virtana"
+email: "support@virtana.com"
+python_versions:
+  - "3"

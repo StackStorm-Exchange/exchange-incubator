@@ -1,0 +1,5 @@
+class_name: "SetupSensor"
+entry_point: "setup_sensor.py"
+description: "A sensor that performs the post installation setup for the pack and gets disabled immediately after setup. "
+poll_interval: 20
+enabled: true

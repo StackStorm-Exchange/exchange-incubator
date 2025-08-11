@@ -1,0 +1,5 @@
+name: oracle
+description: Provides StackStorm actions and chatops aliases for executing Oracle database queries, returning results in formatted Slack table views, and enabling Excel file downloads for Oracle query results.
+version: 1.0.0
+author: Karunya
+email: kaarunyapooven@gmail.com

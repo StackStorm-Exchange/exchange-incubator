@@ -1,0 +1,17 @@
+---
+name: "query_oracle_export_alias"
+pack: oracle
+action_ref: oracle.query_oracle_export
+description: |
+  Export Oracle SQL results to an Excel file and send to Slack securely.
+
+  ✅ Usage Examples:
+  • !oracle export "SELECT * FROM employees"
+  • !oracle export "SELECT * FROM employees WHERE FIRST_NAME = 'Steven'"
+
+formats:
+  - name: "oracle.export"
+    display: "oracle export <sql>"
+    description: "Run an Oracle SQL query and receive Excel via Slack"
+    representation:
+      - "oracle export {{sql=.+}}"

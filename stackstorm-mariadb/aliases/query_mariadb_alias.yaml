@@ -1,0 +1,19 @@
+---
+name: "query_mariadb_alias"
+pack: mariadb
+action_ref: mariadb.query_mariadb
+description: |
+  Execute SQL on MariaDB and return results as a table in Slack.
+
+  ✅ Usage Examples:
+  • !mariadb query 'SELECT * FROM employees LIMIT 5'
+  • !mariadb query "SELECT * FROM departments"
+  • !mariadb query "SELECT * FROM employees WHERE first_name = 'Steven'"
+  • !mariadb query "SELECT * FROM employees WHERE last_name LIKE '%King%'"
+
+formats:
+  - name: "mariadb.query"
+    display: "mariadb query <sql>"
+    description: "Run a MariaDB SQL query via Slack using natural syntax. Handles quotes automatically."
+    representation:
+      - "mariadb query {{sql=.+}}"

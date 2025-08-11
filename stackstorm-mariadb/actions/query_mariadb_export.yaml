@@ -1,0 +1,47 @@
+---
+name: query_mariadb_export
+pack: mariadb
+runner_type: python-script
+entry_point: query_mariadb_export.py
+description: |
+  Export MariaDB SQL query results to Excel, upload to Slack, and clean up the file.
+
+parameters:
+  sql:
+    type: string
+    required: true
+    description: "The SQL query to execute."
+
+  slack_token:
+    type: string
+    required: true
+    default: "{{st2kv.system.slack_bot_token}}"
+    secret: false
+    description: "Slack bot token from encrypted st2kv"
+
+  slack_channel:
+    type: string
+    required: true
+    default: "#dbshield-ops-infra-automation-hub"
+    description: "Slack channel name or ID"
+
+  user:
+    type: string
+    default: "hruser"
+
+  password:
+    type: string
+    default: "xxxxxxxx#"
+
+  host:
+    type: string
+    default: "192.168.18.71"
+    #default: "172.20.10.3"
+    #default: ["192.168.18.71", "172.20.10.3"]
+  port:
+    type: integer
+    default: 3306
+
+  database:
+    type: string
+    default: "hrdb"

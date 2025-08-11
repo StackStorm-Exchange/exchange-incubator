@@ -1,0 +1,46 @@
+---
+name: query_oracle_export
+pack: oracle
+runner_type: python-script
+entry_point: query_oracle_export.py
+description: |
+  Export Oracle SQL query results to Excel, upload to Slack, and clean up the file.
+
+parameters:
+  sql:
+    type: string
+    required: true
+    description: "The SQL query to execute."
+
+  slack_token:
+    type: string
+    required: true
+    default: "{{st2kv.system.slack_bot_token}}"
+    secret: false
+    description: "Slack bot token from encrypted st2kv"
+
+  slack_channel:
+    type: string
+    required: true
+    default: "#dbshield-ops-infra-automation-hub"
+    description: "Slack channel name or ID"
+
+  user:
+    type: string
+    default: "HRUSER"
+
+  password:
+    type: string
+    default: "xxxxxxxxx"
+
+  host:
+    type: string
+    default: "172.16.230.130"
+
+  port:
+    type: integer
+    default: 1521
+
+  service:
+    type: string
+    default: "ORCLPDB1"

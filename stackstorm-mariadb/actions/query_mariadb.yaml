@@ -1,0 +1,36 @@
+---
+name: query_mariadb
+runner_type: python-script
+description: Run a SQL query against MariaDB and return results formatted for Slack.
+entry_point: query_mariadb.py
+enabled: true
+parameters:
+  sql:
+    type: string
+    required: true
+    description: The SQL query to execute.
+
+  user:
+    type: string
+    default: hruser
+    description: MariaDB username
+
+  password:
+    type: string
+    default: xxxxxxxxx
+    description: MariaDB password
+
+  host:
+    type: string
+    default: 192.168.18.71
+    description: Primary MariaDB host (will fallback to 172.20.10.3 if fails)
+
+  port:
+    type: integer
+    default: 3306
+    description: MariaDB port
+
+  database:
+    type: string
+    default: hrdb
+    description: MariaDB database name

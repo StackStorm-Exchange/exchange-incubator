@@ -1,0 +1,5 @@
+name: mariadb
+description: Provides StackStorm actions and chatops aliases for executing mariadb database sql queries, returning results in formatted Slack table views, and enabling Excel file downloads for MariaDB query results.
+version: 1.0.0
+author: Karunya
+email: kaarunyapooven@gmail.com

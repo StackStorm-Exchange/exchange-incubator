@@ -1,0 +1,34 @@
+---
+name: query_oracle
+pack: oracle
+runner_type: python-script
+description: Run a specified Oracle SQL against the database.
+entry_point: query_oracle.py
+parameters:
+  sql:
+    type: string
+    required: true
+    description: "The SQL query to execute."
+
+  user:
+    type: string
+    default: "HRUSER"
+
+  password:
+    type: string
+    # fetched from datastore or st2kv
+    #default: "{{st2kv.system.oracle_hr_password}}"
+    default: "xxxxxxxxx"
+
+  host:
+    type: string
+    default: "172.16.230.130"
+
+  port:
+    type: integer
+    default: 1521
+
+  service:
+    type: string
+    #default: "ORCLCDB"
+    default: "ORCLPDB1"

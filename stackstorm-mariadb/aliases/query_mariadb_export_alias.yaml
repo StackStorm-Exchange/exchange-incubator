@@ -1,0 +1,19 @@
+---
+name: "query_mariadb_export_alias"
+pack: mariadb
+action_ref: mariadb.query_mariadb_export
+description: |
+  Export MariaDB SQL results to an Excel file and send to Slack securely.
+
+  ✅ Usage Examples:
+  • !mariadb export "SELECT * FROM employees"
+  • !mariadb export "SELECT * FROM departments WHERE department_name = 'IT'"
+  • !mariadb export "SELECT * FROM employees WHERE last_name LIKE '%King%'"
+  • !mariadb export "SELECT * FROM employees WHERE first_name = 'Steven'"
+
+formats:
+  - name: "mariadb.export"
+    display: "mariadb export <sql>"
+    description: "Run a MariaDB SQL query and receive Excel via Slack"
+    representation:
+      - "mariadb export {{sql=.+}}"

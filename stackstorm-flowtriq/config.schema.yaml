@@ -1,0 +1,26 @@
+---
+api_url:
+  description: "Base URL of the Flowtriq API (e.g. https://flowtriq.com)"
+  type: "string"
+  required: true
+  default: "https://flowtriq.com"
+api_key:
+  description: "Flowtriq API key for authentication"
+  type: "string"
+  secret: true
+  required: true
+webhook_secret:
+  description: "Shared secret for validating inbound webhook requests (optional)"
+  type: "string"
+  secret: true
+  required: false
+sensor_host:
+  description: "IP address the webhook sensor listens on"
+  type: "string"
+  default: "0.0.0.0"
+  required: false
+sensor_port:
+  description: "Port the webhook sensor listens on"
+  type: "integer"
+  default: 6900
+  required: false

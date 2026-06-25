@@ -1,0 +1,43 @@
+---
+class_name: "FlowtriqWebhookSensor"
+entry_point: "flowtriq_webhook_sensor.py"
+description: >
+  Sensor that listens for inbound Flowtriq DDoS webhook alerts and dispatches
+  StackStorm triggers with structured incident data.
+trigger_types:
+  - name: incident.detected
+    description: "A new DDoS incident has been detected by Flowtriq"
+    payload_info:
+      - incident_id
+      - title
+      - severity
+      - attack_family
+      - peak_pps
+      - peak_bps
+      - source_ip_count
+      - duration_seconds
+      - status
+      - started_at
+      - resolved_at
+      - dashboard_url
+      - description
+      - node_name
+      - node_ip_address
+  - name: incident.resolved
+    description: "A previously active DDoS incident has been resolved"
+    payload_info:
+      - incident_id
+      - title
+      - severity
+      - attack_family
+      - peak_pps
+      - peak_bps
+      - source_ip_count
+      - duration_seconds
+      - status
+      - started_at
+      - resolved_at
+      - dashboard_url
+      - description
+      - node_name
+      - node_ip_address

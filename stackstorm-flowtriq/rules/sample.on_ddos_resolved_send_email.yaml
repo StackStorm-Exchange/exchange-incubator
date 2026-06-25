@@ -1,0 +1,27 @@
+---
+name: on_ddos_resolved_send_email
+description: >
+  Sample rule: send an email when a DDoS incident is resolved.
+  Disabled by default.
+pack: flowtriq
+enabled: false
+trigger:
+  type: flowtriq.incident.resolved
+  parameters: {}
+criteria: {}
+action:
+  ref: core.sendmail
+  parameters:
+    to: "noc-team@example.com"
+    from: "stackstorm@example.com"
+    subject: "RESOLVED: {{trigger.title}} on {{trigger.node_name}}"
+    body: |
+      A DDoS incident has been resolved.
+
+      Title: {{trigger.title}}
+      Attack family: {{trigger.attack_family}}
+      Node: {{trigger.node_name}} ({{trigger.node_ip_address}})
+      Duration: {{trigger.duration_seconds}} seconds
+      Resolved at: {{trigger.resolved_at}}
+
+      Dashboard: {{trigger.dashboard_url}}

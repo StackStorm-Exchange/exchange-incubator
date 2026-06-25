@@ -1,0 +1,16 @@
+---
+ref: flowtriq
+name: flowtriq
+description: Integration with Flowtriq DDoS detection and mitigation platform. Receive webhook alerts for DDoS incidents and query the Flowtriq API for incident data.
+keywords:
+  - flowtriq
+  - ddos
+  - security
+  - network
+  - mitigation
+  - incident response
+version: 0.1.0
+python_versions:
+  - "3"
+author: Jacob Masse
+email: jacob@traztech.ca

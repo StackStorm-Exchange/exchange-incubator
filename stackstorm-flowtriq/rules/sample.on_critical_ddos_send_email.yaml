@@ -1,0 +1,32 @@
+---
+name: on_critical_ddos_send_email
+description: >
+  Sample rule: send an email notification when Flowtriq detects a critical
+  severity DDoS incident. Disabled by default.
+pack: flowtriq
+enabled: false
+trigger:
+  type: flowtriq.incident.detected
+  parameters: {}
+criteria:
+  trigger.severity:
+    type: "equals"
+    pattern: "critical"
+action:
+  ref: core.sendmail
+  parameters:
+    to: "noc-team@example.com"
+    from: "stackstorm@example.com"
+    subject: "CRITICAL DDoS on {{trigger.node_name}} - {{trigger.attack_family}}"
+    body: |
+      Flowtriq detected a critical DDoS incident.
+
+      Title: {{trigger.title}}
+      Attack family: {{trigger.attack_family}}
+      Node: {{trigger.node_name}} ({{trigger.node_ip_address}})
+      Peak PPS: {{trigger.peak_pps}}
+      Peak BPS: {{trigger.peak_bps}}
+      Source IPs: {{trigger.source_ip_count}}
+      Started at: {{trigger.started_at}}
+
+      Dashboard: {{trigger.dashboard_url}}

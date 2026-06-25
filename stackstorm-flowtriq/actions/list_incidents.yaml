@@ -1,0 +1,19 @@
+---
+name: list_incidents
+runner_type: "python-script"
+description: "List recent DDoS incidents from the Flowtriq API"
+enabled: true
+entry_point: "list_incidents.py"
+parameters:
+  status:
+    type: "string"
+    description: "Filter by incident status (active, resolved, or all)"
+    enum:
+      - "active"
+      - "resolved"
+      - "all"
+    default: "all"
+  limit:
+    type: "integer"
+    description: "Maximum number of incidents to return"
+    default: 25

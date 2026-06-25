@@ -1,0 +1,36 @@
+---
+name: on_ddos_webhook_via_st2
+description: >
+  Sample rule using the built-in StackStorm webhook endpoint instead of the
+  custom sensor. Point your Flowtriq webhook at
+  https://<st2-host>/api/v1/webhooks/flowtriq and this rule will fire on
+  every incoming DDoS detection. Disabled by default.
+pack: flowtriq
+enabled: false
+trigger:
+  type: "core.st2.webhook"
+  parameters:
+    url: "flowtriq"
+criteria:
+  trigger.body.source:
+    type: "equals"
+    pattern: "flowtriq"
+  trigger.body.event_type:
+    type: "equals"
+    pattern: "incident.detected"
+action:
+  ref: core.sendmail
+  parameters:
+    to: "noc-team@example.com"
+    from: "stackstorm@example.com"
+    subject: "DDoS detected on {{trigger.body.node.name}}"
+    body: |
+      Flowtriq detected a DDoS incident via webhook.
+
+      Title: {{trigger.body.incident.title}}
+      Severity: {{trigger.body.incident.severity}}
+      Attack family: {{trigger.body.incident.attack_family}}
+      Node: {{trigger.body.node.name}} ({{trigger.body.node.ip_address}})
+      Peak PPS: {{trigger.body.incident.peak_pps}}
+
+      Dashboard: {{trigger.body.incident.dashboard_url}}

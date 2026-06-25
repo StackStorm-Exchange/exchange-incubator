@@ -1,0 +1,11 @@
+---
+name: get_incident
+runner_type: "python-script"
+description: "Get details for a single DDoS incident from the Flowtriq API"
+enabled: true
+entry_point: "get_incident.py"
+parameters:
+  incident_id:
+    type: "string"
+    description: "UUID of the incident to retrieve"
+    required: true

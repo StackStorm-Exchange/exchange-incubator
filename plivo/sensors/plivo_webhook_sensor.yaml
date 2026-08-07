@@ -1,0 +1,39 @@
+---
+  class_name: "PlivoWebhookSensor"
+  entry_point: "plivo_webhook_sensor.py"
+  description: "Runs an HTTP listener that receives Plivo's inbound SMS and call webhooks in real time, validates the X-Plivo-Signature-Ma-V3 signature, and dispatches triggers with the full POST body."
+  trigger_types:
+    -
+      name: "inbound_sms"
+      pack: "plivo"
+      description: "Fired when Plivo posts an inbound SMS webhook. Carries the full body including Text."
+      payload_schema:
+        type: "object"
+        properties:
+          From:
+            type: "string"
+          To:
+            type: "string"
+          Text:
+            type: "string"
+          Type:
+            type: "string"
+          MessageUUID:
+            type: "string"
+    -
+      name: "inbound_call"
+      pack: "plivo"
+      description: "Fired when Plivo posts an inbound call webhook. Carries the full body; the listener answers with the configured XML."
+      payload_schema:
+        type: "object"
+        properties:
+          From:
+            type: "string"
+          To:
+            type: "string"
+          CallUUID:
+            type: "string"
+          Direction:
+            type: "string"
+          Event:
+            type: "string"

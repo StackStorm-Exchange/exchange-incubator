@@ -1,0 +1,10 @@
+---
+  auth_id: ""
+  auth_token: ""
+  # Inbound webhook listener (PlivoWebhookSensor). Only needed for the real-time path.
+  # webhook_host: "0.0.0.0"
+  # webhook_port: 5000
+  # webhook_path: "/plivo/inbound"
+  # webhook_public_url: "https://your-public-host/plivo/inbound"
+  # validate_signature: true
+  # call_answer_xml: "<Response><Speak>Thanks for calling.</Speak></Response>"

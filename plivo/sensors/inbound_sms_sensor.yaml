@@ -1,0 +1,25 @@
+---
+  class_name: "InboundSMSSensor"
+  entry_point: "inbound_sms_sensor.py"
+  description: "Polls the Plivo Messages API and emits a trigger for each new inbound SMS."
+  poll_interval: 60
+  trigger_types:
+    -
+      name: "inbound_sms"
+      pack: "plivo"
+      description: "Fired when a new inbound SMS is seen on the Plivo account."
+      payload_schema:
+        type: "object"
+        properties:
+          message_uuid:
+            type: "string"
+          from_number:
+            type: "string"
+          to_number:
+            type: "string"
+          message_state:
+            type: "string"
+          message_type:
+            type: "string"
+          message_time:
+            type: "string"

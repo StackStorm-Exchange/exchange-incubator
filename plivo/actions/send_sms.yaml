@@ -1,0 +1,61 @@
+---
+name: send_sms
+runner_type: python-script
+description: Send an SMS using the Plivo Messages API.
+enabled: true
+entry_point: send_sms.py
+parameters:
+  src:
+    type: string
+    description: Sender ID - a Plivo number, short code, or (where permitted) an alphanumeric sender ID, in E.164 for numbers. Example +14151234567.
+    required: true
+    position: 0
+  dst:
+    type: string
+    description: Recipient number in E.164. Multiple recipients are joined with the < character, e.g. +14151111111<+14152222222.
+    required: true
+    position: 1
+  text:
+    type: string
+    description: Body of the message. Up to 1600 GSM or 737 Unicode characters; longer bodies are segmented.
+    required: true
+    position: 2
+  url:
+    type: string
+    description: Delivery-report webhook URL. Plivo posts message status here, signed with X-Plivo-Signature-V3.
+    required: false
+    position: 3
+  method:
+    type: string
+    description: HTTP method used for the delivery-report webhook.
+    required: false
+    default: POST
+    enum:
+      - GET
+      - POST
+    position: 4
+  type:
+    type: string
+    description: Message type.
+    required: false
+    default: sms
+    enum:
+      - sms
+      - mms
+    position: 5
+  log:
+    type: string
+    description: Controls what is written to Plivo logs.
+    required: false
+    default: "true"
+    enum:
+      - "true"
+      - "false"
+      - content_only
+      - number_only
+    position: 6
+  media_urls:
+    type: array
+    description: For an MMS (type mms), a list of publicly accessible media URLs to attach. Ignored for a plain SMS.
+    required: false
+    position: 7

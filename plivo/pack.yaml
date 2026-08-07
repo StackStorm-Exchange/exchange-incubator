@@ -1,0 +1,16 @@
+---
+ref: plivo
+name: plivo
+description: st2 content pack containing Plivo integrations (SMS, voice, number lookup, inbound SMS)
+version: 1.0.0
+python_versions:
+  - "3"
+author: Plivo
+email: oss@plivo.com
+keywords:
+  - plivo
+  - sms
+  - voice
+  - messaging
+  - telephony
+  - lookup

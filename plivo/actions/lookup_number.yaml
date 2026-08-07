@@ -1,0 +1,20 @@
+---
+name: lookup_number
+runner_type: python-script
+description: Look up a phone number's carrier, line type, and format using the Plivo Lookup API.
+enabled: true
+entry_point: lookup_number.py
+parameters:
+  number:
+    type: string
+    description: Phone number to look up, in E.164. Example +14151234567.
+    required: true
+    position: 0
+  type:
+    type: string
+    description: Lookup information type. Only carrier is documented.
+    required: false
+    default: carrier
+    enum:
+      - carrier
+    position: 1

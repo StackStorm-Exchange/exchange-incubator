@@ -1,0 +1,39 @@
+---
+  auth_id:
+    description: "Plivo Auth ID (username for HTTP Basic auth), from the console at cx.plivo.com"
+    type: "string"
+    secret: false
+    required: true
+  auth_token:
+    description: "Plivo Auth Token (password for HTTP Basic auth)"
+    type: "string"
+    secret: true
+    required: true
+  webhook_host:
+    description: "Interface the inbound webhook listener binds to"
+    type: "string"
+    required: false
+    default: "0.0.0.0"
+  webhook_port:
+    description: "Port the inbound webhook listener binds to"
+    type: "integer"
+    required: false
+    default: 5000
+  webhook_path:
+    description: "Path the inbound webhook listener answers POSTs on"
+    type: "string"
+    required: false
+    default: "/plivo/inbound"
+  webhook_public_url:
+    description: "Exact public URL Plivo posts to (must match the message_url/answer_url set on your Plivo number); required for signature validation"
+    type: "string"
+    required: false
+  validate_signature:
+    description: "Reject inbound webhooks whose X-Plivo-Signature-Ma-V3 does not validate"
+    type: "boolean"
+    required: false
+    default: true
+  call_answer_xml:
+    description: "Plivo XML returned to answer inbound calls, e.g. <Response><Speak>...</Speak></Response>"
+    type: "string"
+    required: false
